@@ -1,5 +1,7 @@
 from flask import Flask, request, jsonify, render_template
 import joblib
+import os
+from dotenv import load_dotenv
 import requests
 import numpy as np
 import warnings
@@ -11,7 +13,8 @@ warnings.filterwarnings("ignore")
 app = Flask(__name__)
 
 # ================= OPEN ROUTE SERVICE API KEY =================
-ORS_API_KEY = "eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6IjU2Mjg3ODYwZDdmZjQ2MDFiMmE2NTBiMjQ5YzlhNzIwIiwiaCI6Im11cm11cjY0In0="
+load_dotenv()
+ORS_API_KEY = os.getenv("ORS_API_KEY")
 
 # ================= LOAD MODEL =================
 model = joblib.load("accisense_model.pkl")
